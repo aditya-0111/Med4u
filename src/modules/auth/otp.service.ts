@@ -46,8 +46,6 @@ export class OtpService implements OnModuleInit {
 
     if (sid && token && sid.startsWith('AC')) {
       this.twilioClient = Twilio(sid, token);
-    } else if (!this.isDev) {
-      throw new Error('Twilio credentials are missing in production');
     }
   }
 
