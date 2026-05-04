@@ -125,8 +125,9 @@ export class UserService {
     };
   }
 
-  /** Format a Date (which may carry a timezone offset) to a YYYY-MM-DD string. */
-  private formatDate(date: Date): string {
+  /** Format a Date or date string to a YYYY-MM-DD string. */
+  private formatDate(date: Date | string): string {
+    if (typeof date === 'string') return date.split('T')[0];
     return date.toISOString().split('T')[0];
   }
 }
